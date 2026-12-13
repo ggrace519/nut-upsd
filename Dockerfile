@@ -3,9 +3,9 @@
 # (read-only); the entrypoint copies it to /etc/nut with ownership NUT can read.
 FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
 
-# Alpine 3.24 ships NUT 2.8.3. That's the first NUT release with EcoFlow River 3 Plus / Delta 3
-# Plus support (usbhid-ups, USB ID 3746:ffff).
-# Packages are deliberately unpinned: the base image is digest-pinned, and within the 3.24
+# Alpine 3.25 ships NUT 2.8.5. NUT 2.8.3 was the first release with EcoFlow River 3 Plus /
+# Delta 3 Plus support (usbhid-ups, USB ID 3746:ffff).
+# Packages are deliberately unpinned: the base image is digest-pinned, and within the 3.25
 # branch an unpinned add is what picks up Alpine's security fixes on rebuild.
 # hadolint ignore=DL3018
 RUN apk add --no-cache nut tini \
@@ -19,7 +19,7 @@ LABEL org.opencontainers.image.title="nut-upsd" \
       org.opencontainers.image.description="Network UPS Tools driver + upsd on Alpine" \
       org.opencontainers.image.source="https://github.com/ggrace519/nut-upsd" \
       org.opencontainers.image.version="${VERSION}" \
-      org.opencontainers.image.base.name="docker.io/library/alpine:3.24"
+      org.opencontainers.image.base.name="docker.io/library/alpine:3.25"
 
 EXPOSE 3493
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \

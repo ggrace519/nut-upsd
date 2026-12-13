@@ -2,6 +2,16 @@
 
 ## [Unreleased]
 
+NUT 2.8.5 (Alpine package `nut-2.8.5-r1`), Alpine 3.25.
+
+### Changed
+- Base image Alpine 3.24 → 3.25 (#32), which moves NUT from 2.8.3 to 2.8.5. EcoFlow River 3
+  Plus / Delta 3 Plus support is unchanged. Upstream fixes that matter here: USB drivers no
+  longer truncate strings read from the device (a 2.8.3 regression), `usbhid-ups` skips a
+  report that fails with a transient `LIBUSB_ERROR_IO` instead of reconnecting, and drivers
+  now report `CHRG`/`DISCHRG` from `battery.charge` when the device doesn't say. The
+  `base.name` label, README and Dockerfile comments follow the new base.
+
 ## [1.3.2] - 2026-11-16
 
 NUT 2.8.3 (Alpine package `nut-2.8.3-r5`), Alpine 3.24. Patch release: the changelog roll-up
