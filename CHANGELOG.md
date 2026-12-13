@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-13
+
 NUT 2.8.5 (Alpine package `nut-2.8.5-r1`), Alpine 3.25.
 
 ### Changed
@@ -11,6 +13,9 @@ NUT 2.8.5 (Alpine package `nut-2.8.5-r1`), Alpine 3.25.
   report that fails with a transient `LIBUSB_ERROR_IO` instead of reconnecting, and drivers
   now report `CHRG`/`DISCHRG` from `battery.charge` when the device doesn't say. The
   `base.name` label, README and Dockerfile comments follow the new base.
+
+### Dependencies
+- Bump alpine from 3.24 to 3.25 (e481e66)
 
 ## [1.3.2] - 2026-11-16
 
