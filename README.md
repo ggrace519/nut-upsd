@@ -3,8 +3,8 @@
 [Network UPS Tools](https://networkupstools.org/) (the UPS drivers plus `upsd`) in a small
 Alpine image, so a host whose distribution ships an older NUT can still run a current one.
 
-- **NUT 2.8.3** from Alpine 3.24. That's the first release that supports EcoFlow's River 3
-  Plus and Delta 3 Plus over USB (`usbhid-ups`, USB ID `3746:ffff`).
+- **NUT 2.8.5** from Alpine 3.25. NUT 2.8.3 was the first release that supports EcoFlow's
+  River 3 Plus and Delta 3 Plus over USB (`usbhid-ups`, USB ID `3746:ffff`).
 - Runs the drivers from `ups.conf` and `upsd`, both as the `nut` user. Each driver is restarted
   on its own when it exits (backoff 5 s doubling to 60 s), so one UPS that's unplugged or
   failing doesn't take the others offline. If `upsd` exits, the container exits and your
