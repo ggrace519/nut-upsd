@@ -37,6 +37,9 @@ wait_healthy() {
 # Supplementary groups of the running dummy2 driver, as the kernel sees them.
 # shellcheck disable=SC2016 # expands inside the container, not here
 driver_groups() { in_ctr sh -c 'grep "^Groups:" "/proc/$(pgrep -f "^/usr/lib/nut/dummy-ups .*-a dummy2")/status"'; }
+# Read the whole log before grep. `docker logs | grep -q` fails under pipefail when grep
+# matches early: docker logs gets SIGPIPE, so a logged line counts as missing.
+logged() { local logs; logs=$(docker logs "$NAME" 2>&1); grep -q -- "$1" <<<"$logs"; }
 
 echo "== start"
 docker run -d --name "$NAME" -v "$CFG":/config:ro "$IMAGE" >/dev/null
@@ -62,7 +65,7 @@ good=$(login smoke-test-only)
 [ "${good%$'\r'}" = "OK" ] || fail "LOGIN with the right password: $good"
 bad=$(login wrong-password)
 [ "${bad%$'\r'}" = "ERR ACCESS-DENIED" ] || fail "LOGIN with a wrong password: $bad"
-docker logs "$NAME" 2>&1 | grep -q "Permission denied" && fail "upsd logged a permission error"
+logged "Permission denied" && fail "upsd logged a permission error"
 echo "login ok, wrong password refused"
 
 # PID of the running dummy2 driver, or nothing.
@@ -116,7 +119,7 @@ sleep 8
 [ "$(docker inspect -f '{{.State.Running}}' "$NAME")" = true ] || fail "container exited because one driver can't start"
 in_ctr upsc broken@127.0.0.1 ups.status >/dev/null 2>&1 && fail "broken UPS reports a status"
 in_ctr nut-healthcheck && fail "healthcheck passes with a UPS down"
-docker logs "$NAME" 2>&1 | grep -q "driver for broken exited" || fail "no restart logged for broken"
+logged "driver for broken exited" || fail "no restart logged for broken"
 echo "dummy and dummy2 served, broken down, healthcheck failing"
 # The device appears (UPS plugged back in): the retry picks it up without a restart.
 in_ctr install -o root -g nut -m 0640 /etc/nut/dummy.dev /etc/nut/broken.dev
