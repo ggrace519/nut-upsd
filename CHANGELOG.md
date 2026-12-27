@@ -2,6 +2,11 @@
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-22
+
+### Dependencies
+- Bump alpine from `6944791` to `deacde4` (b07e3ef)
+
 ## [1.3.3] - 2026-12-13
 
 NUT 2.8.5 (Alpine package `nut-2.8.5-r1`), Alpine 3.25.

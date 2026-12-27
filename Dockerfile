@@ -1,7 +1,7 @@
 # Network UPS Tools (driver + upsd) from Alpine's package.
 # Generic: no configuration or secrets are baked in. Mount a NUT config directory at /config
 # (read-only); the entrypoint copies it to /etc/nut with ownership NUT can read.
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e
 
 # Alpine 3.25 ships NUT 2.8.5. NUT 2.8.3 was the first release with EcoFlow River 3 Plus /
 # Delta 3 Plus support (usbhid-ups, USB ID 3746:ffff).
