@@ -82,7 +82,8 @@ Check it: `docker exec nut-upsd upsc myups@127.0.0.1`.
   QEMU from the same sources. A release is tagged `vX.Y.Z` on `main` from the top version
   in `CHANGELOG.md` when the promotion merges. The image version is independent of the NUT
   version: the release notes in `CHANGELOG.md` give the NUT version.
-- The Alpine base is pinned by digest. Dependabot opens a PR when Alpine moves.
+- The Alpine base is pinned by digest. Dependabot opens a PR when Alpine moves. Each build
+  also upgrades the base image's own packages.
 - A weekly CI job checks whether `:latest` has outdated Alpine packages (security fixes
   between Alpine point releases). It fails when a patch release is due.
 
