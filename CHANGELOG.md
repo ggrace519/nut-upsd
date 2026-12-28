@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-28
+
 NUT 2.8.5 (Alpine package `nut-2.8.5-r1`), Alpine 3.25.
 
 ### Fixed
