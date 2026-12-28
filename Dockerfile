@@ -6,9 +6,11 @@ FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c60
 # Alpine 3.25 ships NUT 2.8.5. NUT 2.8.3 was the first release with EcoFlow River 3 Plus /
 # Delta 3 Plus support (usbhid-ups, USB ID 3746:ffff).
 # Packages are deliberately unpinned: the base image is digest-pinned, and within the 3.25
-# branch an unpinned add is what picks up Alpine's security fixes on rebuild.
+# branch an unpinned add is what picks up Alpine's security fixes on rebuild. The add leaves
+# packages already in the base (busybox, apk-tools, openssl) as they are, so upgrade them first.
 # hadolint ignore=DL3018
-RUN apk add --no-cache nut tini \
+RUN apk upgrade --no-cache \
+ && apk add --no-cache nut tini \
  && rm -f /etc/nut/*
 
 COPY --chmod=0755 entrypoint.sh /usr/local/bin/nut-entrypoint

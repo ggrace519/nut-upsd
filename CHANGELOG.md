@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+NUT 2.8.5 (Alpine package `nut-2.8.5-r1`), Alpine 3.25.
+
+### Fixed
+- The image build now upgrades the packages that come with the Alpine base image, not only the
+  ones it adds. They stayed at the base image's versions until Alpine republished it, so the
+  weekly outdated-packages check kept failing after a new release. This brings in BusyBox
+  1.38.0-r13, which fixes CVE-2026-124747 and CVE-2026-38755, and apk-tools 3.0.15.
+
 ## [1.3.4] - 2026-12-22
 
 ### Dependencies
